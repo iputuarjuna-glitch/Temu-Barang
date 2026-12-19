@@ -46,6 +46,12 @@ tanggal.textContent = "Tanggal: " + (data.tanggal || "-");
         document.getElementById("detailLokasi").textContent = data.lokasi;
 
         document.getElementById("modalDetail").style.display = "flex";
+
+        document.getElementById("detailDeskripsi").textContent =
+    data.deskripsi || "-";
+
+document.getElementById("detailTanggal").textContent =
+    data.tanggal || "-";
     });
 
     kartu.append(
