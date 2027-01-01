@@ -20,6 +20,10 @@
     --container-max-width: 1200px;
     --container-padding: 20px;
     --container-gutter: max(var(--container-padding), calc((100% - var(--container-max-width)) / 2 + var(--container-padding)));
+    --button-height: 44px;
+    --input-height: 44px;
+    --button-transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    --input-transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 12px;

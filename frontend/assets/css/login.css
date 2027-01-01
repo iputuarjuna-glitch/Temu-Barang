@@ -54,19 +54,10 @@ body {
 
 .login-container input {
     width: 100%;
-    padding: 12px 14px;
+    padding: 11px 14px;
     margin-bottom: 18px;
-    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    font-size: 14px;
-    color: var(--color-text);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.login-container input:focus {
-    outline: none;
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-focus);
+    font-size: 15px;
 }
 
 .login-container button {
@@ -79,7 +70,7 @@ body {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--button-transition);
 }
 
 .login-container button:hover {

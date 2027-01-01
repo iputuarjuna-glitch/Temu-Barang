@@ -87,11 +87,11 @@ header {
     text-decoration: none;
     color: var(--color-text);
     font-weight: bold;
-    min-height: 42px;
+    min-height: var(--button-height);
     padding: 8px 10px;
     border-radius: var(--radius-sm);
     white-space: nowrap;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: var(--button-transition);
 }
 
 .nav-button a:not(.btn-login):not(.btn-register):hover {
@@ -105,13 +105,13 @@ header {
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    min-height: 42px;
+    min-height: var(--button-height);
     padding: 8px 18px;
     border-radius: var(--radius-sm);
     font-weight: bold;
     line-height: 1.25;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: var(--button-transition);
 }
 
 .btn-login {
@@ -166,7 +166,7 @@ header {
     border-radius: var(--radius-sm);
     text-decoration: none;
     font-weight: bold;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: var(--button-transition);
 }
 
 .btn-main:hover {
@@ -265,26 +265,14 @@ header {
 .form-laporan select,
 .form-laporan textarea {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--color-border);
+    padding: 11px 14px;
     border-radius: var(--radius-sm);
-    font-family: inherit;
     font-size: 15px;
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-laporan textarea {
     resize: vertical;
-}
-
-.form-laporan input:focus,
-.form-laporan select:focus,
-.form-laporan textarea:focus {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-focus);
+    min-height: 110px;
 }
 
 .form-laporan button {
@@ -296,7 +284,7 @@ header {
     cursor: pointer;
     font-size: 15px;
     font-weight: bold;
-    transition: background-color 0.2s ease;
+    transition: var(--button-transition);
 }
 
 .form-laporan button:hover {
@@ -311,19 +299,9 @@ header {
 
 .search-box input {
     width: 100%;
-    padding: 14px 16px;
-    border: 1px solid var(--color-border);
+    padding: 12px 16px;
     border-radius: var(--radius-md);
     font-size: 15px;
-    outline: none;
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-box input:focus {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-focus);
 }
 
 /* FILTER STATUS BARANG */
@@ -334,20 +312,10 @@ header {
 
 .filter-box select {
     width: 100%;
-    padding: 14px 16px;
-    border: 1px solid var(--color-border);
+    padding: 12px 16px;
     border-radius: var(--radius-md);
-    background-color: var(--color-surface);
-    color: var(--color-text);
     font-size: 15px;
     cursor: pointer;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.filter-box select:focus {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-focus);
 }
 
 /* TOMBOL DETAIL */
@@ -361,7 +329,7 @@ header {
     margin-top: 12px;
     font-weight: bold;
     align-self: flex-start;
-    transition: background-color 0.2s ease;
+    transition: var(--button-transition);
 }
 
 .detail-button:hover {
@@ -409,7 +377,7 @@ header {
     cursor: pointer;
     margin-top: 10px;
     font-weight: bold;
-    transition: background-color 0.2s ease;
+    transition: var(--button-transition);
 }
 
 #tutupDetail:hover {
