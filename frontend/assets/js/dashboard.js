@@ -20,6 +20,59 @@ totalLaporan.textContent = jumlahTotal;
 barangHilang.textContent = jumlahHilang;
 barangDitemukan.textContent = jumlahDitemukan;
 
+const tabelLaporanBody = document.getElementById("tabelLaporanBody");
+
+function renderTabelLaporan(daftar) {
+    if (!tabelLaporanBody) {
+        return;
+    }
+
+    tabelLaporanBody.textContent = "";
+
+    if (!daftar.length) {
+        const emptyRow = document.createElement("tr");
+        const emptyCell = document.createElement("td");
+        emptyCell.colSpan = 5;
+        emptyCell.className = "table-empty";
+        emptyCell.textContent = "Belum ada laporan barang tercatat.";
+        emptyRow.appendChild(emptyCell);
+        tabelLaporanBody.appendChild(emptyRow);
+        return;
+    }
+
+    daftar.forEach(function(laporan, index) {
+        const row = document.createElement("tr");
+
+        const noCell = document.createElement("td");
+        noCell.textContent = String(index + 1);
+
+        const namaCell = document.createElement("td");
+        namaCell.textContent = laporan.nama || "-";
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+        const isDitemukan = laporan.status === "Ditemukan";
+        badge.className = "status-badge " + (isDitemukan ? "status-badge--found" : "status-badge--lost");
+        badge.textContent = laporan.status ? "Barang " + laporan.status : "-";
+        statusCell.appendChild(badge);
+
+        const lokasiCell = document.createElement("td");
+        lokasiCell.textContent = laporan.lokasi || "-";
+
+        const tanggalCell = document.createElement("td");
+        tanggalCell.textContent = laporan.tanggal || "-";
+
+        row.appendChild(noCell);
+        row.appendChild(namaCell);
+        row.appendChild(statusCell);
+        row.appendChild(lokasiCell);
+        row.appendChild(tanggalCell);
+        tabelLaporanBody.appendChild(row);
+    });
+}
+
+renderTabelLaporan(dataLaporan);
+
 const sidebar = document.getElementById("dashboardSidebar");
 const sidebarToggle = document.getElementById("sidebarToggle");
 const sidebarClose = document.getElementById("sidebarClose");
