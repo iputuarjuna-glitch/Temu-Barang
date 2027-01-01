@@ -101,7 +101,10 @@ select[aria-invalid="false"],
 textarea[aria-invalid="false"],
 input.is-valid,
 select.is-valid,
-textarea.is-valid {
+textarea.is-valid,
+form input:required:valid:not([aria-invalid="true"]),
+form select:required:valid:not([aria-invalid="true"]),
+form textarea:required:valid:not([aria-invalid="true"]) {
     border-color: var(--color-primary);
     background-color: var(--color-background);
 }
@@ -111,7 +114,10 @@ select[aria-invalid="false"]:focus,
 textarea[aria-invalid="false"]:focus,
 input.is-valid:focus,
 select.is-valid:focus,
-textarea.is-valid:focus {
+textarea.is-valid:focus,
+form input:required:valid:not([aria-invalid="true"]):focus,
+form select:required:valid:not([aria-invalid="true"]):focus,
+form textarea:required:valid:not([aria-invalid="true"]):focus {
     border-color: var(--color-primary);
     box-shadow: var(--shadow-focus);
 }
