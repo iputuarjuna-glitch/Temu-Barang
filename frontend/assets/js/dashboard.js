@@ -17,8 +17,21 @@ const jumlahDitemukan = dataLaporan.filter(function(laporan) {
 }).length;
 
 totalLaporan.textContent = jumlahTotal;
+totalLaporan.classList.remove("skeleton", "is-loading");
+totalLaporan.removeAttribute("aria-hidden");
 barangHilang.textContent = jumlahHilang;
+barangHilang.classList.remove("skeleton", "is-loading");
+barangHilang.removeAttribute("aria-hidden");
 barangDitemukan.textContent = jumlahDitemukan;
+barangDitemukan.classList.remove("skeleton", "is-loading");
+barangDitemukan.removeAttribute("aria-hidden");
+
+const summarySection = document.querySelector(".summary-section");
+[totalLaporan, barangHilang, barangDitemukan].forEach(function(element) {
+    element.classList.remove("is-loading");
+    element.removeAttribute("aria-hidden");
+});
+summarySection.setAttribute("aria-busy", "false");
 
 const tabelLaporanBody = document.getElementById("tabelLaporanBody");
 const dashboardTable = document.querySelector(".dashboard-table");
@@ -215,6 +228,7 @@ if (resetFilterDashboard) {
 }
 
 terapkanFilterTabel();
+tabelLaporanBody.setAttribute("aria-busy", "false");
 
 const sidebar = document.getElementById("dashboardSidebar");
 const sidebarToggle = document.getElementById("sidebarToggle");

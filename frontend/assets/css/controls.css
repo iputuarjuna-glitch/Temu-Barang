@@ -157,3 +157,79 @@ form textarea:required:valid:not([aria-invalid="true"]):focus {
         font-size: 13px;
     }
 }
+
+@keyframes emeraldShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes emeraldSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, var(--color-background-muted) 25%, rgba(5, 150, 105, 0.14) 50%, var(--color-background-muted) 75%);
+    background-size: 200% 100%;
+    animation: emeraldShimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton-text {
+    height: 14px;
+    width: 100%;
+}
+
+.skeleton-title {
+    height: 20px;
+    width: 60%;
+}
+
+.skeleton-value {
+    height: 36px;
+    width: 72px;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid var(--color-background-muted);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: emeraldSpin 0.75s linear infinite;
+    flex-shrink: 0;
+}
+
+button.is-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0.85;
+    cursor: wait;
+}
+
+button.is-loading::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: var(--color-surface);
+    border-radius: 50%;
+    animation: emeraldSpin 0.75s linear infinite;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton,
+    .loading-spinner,
+    button.is-loading::before {
+        animation: none;
+    }
+}

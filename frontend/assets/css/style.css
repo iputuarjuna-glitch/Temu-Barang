@@ -248,6 +248,14 @@ header {
     color: var(--color-text-muted);
 }
 
+.report-card.is-loading {
+    pointer-events: none;
+}
+
+.report-card.is-loading .skeleton-title {
+    margin-bottom: 8px;
+}
+
 /* FORM LAPORAN */
 .form-laporan {
     max-width: 520px;
