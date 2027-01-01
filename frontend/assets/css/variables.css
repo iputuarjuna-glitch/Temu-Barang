@@ -1,23 +1,16 @@
 :root {
     --color-primary: #1769aa;
     --color-primary-hover: #104d80;
-    --color-primary-deep: #0d4f85;
+    --color-primary-active: #0d4f85;
     --color-primary-dark: #173b5c;
     --color-primary-light: #48a6df;
-    --color-action: #2563eb;
-    --color-action-hover: #1d4ed8;
-    --color-action-active: #1e40af;
-    --color-action-heading: #1e3a8a;
     --color-background: #f5f8fc;
-    --color-background-auth: #f0f4f8;
     --color-background-muted: #edf4fa;
-    --color-white: #fff;
+    --color-surface: #ffffff;
     --color-text: #263445;
-    --color-text-strong: #333;
-    --color-text-muted: #666;
-    --color-border: #ccc;
-    --color-error: #dc2626;
-    --color-danger: #dc3545;
+    --color-text-muted: #5a6b7c;
+    --color-border: #cbd5e1;
+    --color-danger: #dc2626;
     --color-overlay: rgba(0, 0, 0, 0.5);
     --shadow-header: 0 2px 10px rgba(0, 0, 0, 0.08);
     --shadow-card: 0 3px 12px rgba(0, 0, 0, 0.08);

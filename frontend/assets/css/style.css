@@ -18,7 +18,7 @@ body {
 
 /* NAVBAR */
 header {
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     box-shadow: var(--shadow-header);
 }
 
@@ -72,7 +72,7 @@ header {
 
 .btn-register {
     background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-surface);
 }
 
 /* HERO */
@@ -82,7 +82,7 @@ header {
     align-items: center;
     padding: 60px 10%;
     background: linear-gradient(120deg, var(--color-primary), var(--color-primary-light));
-    color: var(--color-white);
+    color: var(--color-surface);
 }
 
 .hero-content {
@@ -102,7 +102,7 @@ header {
 
 .btn-main {
     display: inline-block;
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     color: var(--color-primary);
     padding: 14px 25px;
     border-radius: 6px;
@@ -145,7 +145,7 @@ header {
 }
 
 .report-card {
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     width: 280px;
     padding: 30px 20px;
     border-radius: 10px;
@@ -166,7 +166,7 @@ header {
 /* FOOTER */
 footer {
     background-color: var(--color-primary-dark);
-    color: var(--color-white);
+    color: var(--color-surface);
     text-align: center;
     padding: 25px;
 }
@@ -204,7 +204,7 @@ footer {
     max-width: 500px;
     margin: 30px auto;
     padding: 25px;
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     border-radius: 10px;
     box-shadow: var(--shadow-card);
     display: flex;
@@ -224,7 +224,7 @@ footer {
 .form-group label {
     font-size: 14px;
     font-weight: bold;
-    color: var(--color-text-strong);
+    color: var(--color-text);
 }
 
 .form-laporan textarea {
@@ -254,7 +254,7 @@ footer {
 .form-laporan button {
     padding: 13px;
     background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-surface);
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -311,7 +311,7 @@ footer {
 /* TOMBOL DETAIL */
 .detail-button {
     background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-surface);
     border: none;
     padding: 10px 15px;
     border-radius: 6px;
@@ -320,7 +320,7 @@ footer {
 }
 
 .detail-button:hover {
-    background-color: var(--color-primary-deep);
+    background-color: var(--color-primary-active);
 }
 
 /* MODAL DETAIL */
@@ -336,7 +336,7 @@ footer {
 }
 
 .modal-content {
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     padding: 25px;
     border-radius: 10px;
     width: 100%;
@@ -354,7 +354,7 @@ footer {
 
 #tutupDetail {
     background-color: var(--color-danger);
-    color: var(--color-white);
+    color: var(--color-surface);
     border: none;
     padding: 10px 20px;
     border-radius: 6px;
