@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -7,39 +6,42 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f0f4f8;
+    background: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.5;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: var(--container-padding);
 }
 
 .login-container {
-    background: white;
+    background: var(--color-surface);
     width: 100%;
-    max-width: 400px;
-    padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    max-width: 420px;
+    padding: 36px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-dialog);
 }
 
 .login-container h1 {
     text-align: center;
-    color: #2563eb;
+    color: var(--color-primary);
     font-size: 26px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
 }
 
 .login-container h2 {
     text-align: center;
-    margin-bottom: 10px;
-    color: #333;
+    margin-bottom: 8px;
+    color: var(--color-text);
 }
 
 .login-container p {
     text-align: center;
-    color: #666;
+    color: var(--color-text-muted);
     margin-bottom: 20px;
 }
 
@@ -47,49 +49,66 @@ body {
     display: block;
     margin-bottom: 8px;
     font-weight: bold;
-    color: #333;
+    color: var(--color-text);
 }
 
 .login-container input {
     width: 100%;
-    padding: 12px;
+    padding: 12px 14px;
     margin-bottom: 18px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
     font-size: 14px;
+    color: var(--color-text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .login-container input:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
 }
 
 .login-container button {
     width: 100%;
     padding: 12px;
-    background: #2563eb;
-    color: white;
+    background: var(--color-primary);
+    color: var(--color-surface);
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .login-container button:hover {
-    background: #1d4ed8;
+    background: var(--color-primary-hover);
 }
 
 .login-container a {
-    color: #2563eb;
+    color: var(--color-primary);
     text-decoration: none;
+    font-weight: bold;
 }
 
 .login-container a:hover {
     text-decoration: underline;
 }
 
-#pesanError {
-    margin-top: 15px;
-    color: #dc2626;
+.login-container > a {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
 }
 
+#pesanError {
+    margin-top: 15px;
+    color: var(--color-danger);
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 28px 22px;
+    }
+}
