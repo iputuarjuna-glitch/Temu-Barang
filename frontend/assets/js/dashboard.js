@@ -21,9 +21,68 @@ barangHilang.textContent = jumlahHilang;
 barangDitemukan.textContent = jumlahDitemukan;
 
 const tabelLaporanBody = document.getElementById("tabelLaporanBody");
+const dashboardTable = document.querySelector(".dashboard-table");
 const cariLaporanDashboard = document.getElementById("cariLaporanDashboard");
 const filterStatusDashboard = document.getElementById("filterStatusDashboard");
 const resetFilterDashboard = document.getElementById("resetFilterDashboard");
+
+function buatIkonEmptyState(adaFilterAktif) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", "26");
+    svg.setAttribute("height", "26");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+
+    if (adaFilterAktif) {
+        const circle = document.createElementNS(svgNS, "circle");
+        circle.setAttribute("cx", "11");
+        circle.setAttribute("cy", "11");
+        circle.setAttribute("r", "8");
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", "21");
+        line.setAttribute("y1", "21");
+        line.setAttribute("x2", "16.65");
+        line.setAttribute("y2", "16.65");
+        svg.appendChild(circle);
+        svg.appendChild(line);
+        return svg;
+    }
+
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z");
+    const polyline = document.createElementNS(svgNS, "polyline");
+    polyline.setAttribute("points", "14 2 14 8 20 8");
+    const line1 = document.createElementNS(svgNS, "line");
+    line1.setAttribute("x1", "16");
+    line1.setAttribute("y1", "13");
+    line1.setAttribute("x2", "8");
+    line1.setAttribute("y2", "13");
+    const line2 = document.createElementNS(svgNS, "line");
+    line2.setAttribute("x1", "16");
+    line2.setAttribute("y1", "17");
+    line2.setAttribute("x2", "8");
+    line2.setAttribute("y2", "17");
+    svg.appendChild(path);
+    svg.appendChild(polyline);
+    svg.appendChild(line1);
+    svg.appendChild(line2);
+    return svg;
+}
+
+function resetPencarianDanFilter() {
+    if (cariLaporanDashboard) {
+        cariLaporanDashboard.value = "";
+    }
+    if (filterStatusDashboard) {
+        filterStatusDashboard.value = "";
+    }
+    terapkanFilterTabel();
+}
 
 function renderTabelLaporan(daftar, adaFilterAktif) {
     if (!tabelLaporanBody) {
@@ -32,14 +91,56 @@ function renderTabelLaporan(daftar, adaFilterAktif) {
 
     tabelLaporanBody.textContent = "";
 
+    if (dashboardTable) {
+        dashboardTable.classList.toggle("dashboard-table--empty", !daftar.length);
+    }
+
     if (!daftar.length) {
         const emptyRow = document.createElement("tr");
         const emptyCell = document.createElement("td");
         emptyCell.colSpan = 5;
         emptyCell.className = "table-empty";
-        emptyCell.textContent = adaFilterAktif
-            ? "Tidak ada laporan yang sesuai pencarian atau filter."
-            : "Belum ada laporan barang tercatat.";
+
+        const container = document.createElement("div");
+        container.className = "empty-state";
+
+        const iconWrap = document.createElement("span");
+        iconWrap.className = "empty-state-icon";
+        iconWrap.setAttribute("aria-hidden", "true");
+        iconWrap.appendChild(buatIkonEmptyState(adaFilterAktif));
+
+        const title = document.createElement("h3");
+        title.className = "empty-state-title";
+        title.textContent = adaFilterAktif
+            ? "Laporan Tidak Ditemukan"
+            : "Belum Ada Laporan Barang";
+
+        const desc = document.createElement("p");
+        desc.className = "empty-state-description";
+        desc.textContent = adaFilterAktif
+            ? "Tidak ada laporan yang cocok dengan kata kunci atau filter status yang dipilih."
+            : "Laporan barang hilang atau ditemukan yang Anda buat akan muncul di sini.";
+
+        container.appendChild(iconWrap);
+        container.appendChild(title);
+        container.appendChild(desc);
+
+        if (adaFilterAktif) {
+            const resetBtn = document.createElement("button");
+            resetBtn.type = "button";
+            resetBtn.className = "empty-state-btn";
+            resetBtn.textContent = "Reset Pencarian & Filter";
+            resetBtn.addEventListener("click", resetPencarianDanFilter);
+            container.appendChild(resetBtn);
+        } else {
+            const createLink = document.createElement("a");
+            createLink.href = "index.html#lapor";
+            createLink.className = "empty-state-btn";
+            createLink.textContent = "Buat Laporan Baru";
+            container.appendChild(createLink);
+        }
+
+        emptyCell.appendChild(container);
         emptyRow.appendChild(emptyCell);
         tabelLaporanBody.appendChild(emptyRow);
         return;
@@ -110,15 +211,7 @@ if (filterStatusDashboard) {
 }
 
 if (resetFilterDashboard) {
-    resetFilterDashboard.addEventListener("click", function() {
-        if (cariLaporanDashboard) {
-            cariLaporanDashboard.value = "";
-        }
-        if (filterStatusDashboard) {
-            filterStatusDashboard.value = "";
-        }
-        terapkanFilterTabel();
-    });
+    resetFilterDashboard.addEventListener("click", resetPencarianDanFilter);
 }
 
 terapkanFilterTabel();
