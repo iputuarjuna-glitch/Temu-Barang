@@ -270,7 +270,179 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape" && sidebar && sidebar.classList.contains("open")) {
         setSidebarOpen(false);
     }
+    if (event.key === "Escape" && notificationPanel && !notificationPanel.hidden) {
+        setNotificationOpen(false);
+    }
 });
+
+const notificationToggle = document.getElementById("notificationToggle");
+const notificationPanel = document.getElementById("notificationPanel");
+const notificationBadge = document.getElementById("notificationBadge");
+const notificationList = document.getElementById("notificationList");
+const markAllReadBtn = document.getElementById("markAllReadBtn");
+
+let dataNotifikasi = JSON.parse(
+    localStorage.getItem("notifikasiTemuBarang")
+) || [];
+
+function setNotificationOpen(isOpen) {
+    if (!notificationPanel || !notificationToggle) {
+        return;
+    }
+
+    notificationPanel.hidden = !isOpen;
+    notificationToggle.setAttribute("aria-expanded", String(isOpen));
+}
+
+function renderNotifikasi() {
+    if (!notificationList || !notificationBadge || !markAllReadBtn) {
+        return;
+    }
+
+    const belumDibaca = dataNotifikasi.filter(function(item) {
+        return !item.dibaca;
+    }).length;
+
+    notificationBadge.textContent = String(belumDibaca);
+    notificationBadge.hidden = belumDibaca === 0;
+    markAllReadBtn.hidden = belumDibaca === 0;
+
+    notificationList.textContent = "";
+
+    if (!dataNotifikasi.length) {
+        const emptyWrap = document.createElement("div");
+        emptyWrap.className = "notification-empty";
+
+        const iconWrap = document.createElement("span");
+        iconWrap.className = "notification-empty-icon";
+        iconWrap.setAttribute("aria-hidden", "true");
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("width", "22");
+        svg.setAttribute("height", "22");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        const path1 = document.createElementNS(svgNS, "path");
+        path1.setAttribute("d", "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9");
+        const path2 = document.createElementNS(svgNS, "path");
+        path2.setAttribute("d", "M13.73 21a2 2 0 0 1-3.46 0");
+        svg.appendChild(path1);
+        svg.appendChild(path2);
+        iconWrap.appendChild(svg);
+
+        const emptyTitle = document.createElement("p");
+        emptyTitle.className = "notification-empty-title";
+        emptyTitle.textContent = "Belum Ada Notifikasi";
+
+        const emptyDesc = document.createElement("p");
+        emptyDesc.className = "notification-empty-desc";
+        emptyDesc.textContent = "Semua pembaruan terkait laporan Anda akan muncul di sini.";
+
+        emptyWrap.appendChild(iconWrap);
+        emptyWrap.appendChild(emptyTitle);
+        emptyWrap.appendChild(emptyDesc);
+        notificationList.appendChild(emptyWrap);
+        return;
+    }
+
+    dataNotifikasi.forEach(function(item, index) {
+        const row = document.createElement("div");
+        row.className = "notification-item" + (item.dibaca ? "" : " notification-item--unread");
+
+        const iconBox = document.createElement("span");
+        iconBox.className = "notification-item-icon";
+        iconBox.setAttribute("aria-hidden", "true");
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("width", "16");
+        svg.setAttribute("height", "16");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9");
+        svg.appendChild(path);
+        iconBox.appendChild(svg);
+
+        const body = document.createElement("div");
+        body.className = "notification-item-body";
+
+        const title = document.createElement("p");
+        title.className = "notification-item-title";
+        title.textContent = item.judul || "Notifikasi";
+
+        const desc = document.createElement("p");
+        desc.className = "notification-item-desc";
+        desc.textContent = item.deskripsi || "";
+
+        const time = document.createElement("span");
+        time.className = "notification-item-time";
+        time.textContent = item.waktu || "";
+
+        body.appendChild(title);
+        body.appendChild(desc);
+        body.appendChild(time);
+
+        row.appendChild(iconBox);
+        row.appendChild(body);
+
+        if (!item.dibaca) {
+            const dot = document.createElement("span");
+            dot.className = "notification-item-dot";
+            dot.setAttribute("aria-hidden", "true");
+            row.appendChild(dot);
+        }
+
+        row.addEventListener("click", function() {
+            dataNotifikasi[index].dibaca = true;
+            localStorage.setItem("notifikasiTemuBarang", JSON.stringify(dataNotifikasi));
+            renderNotifikasi();
+        });
+
+        notificationList.appendChild(row);
+    });
+}
+
+if (notificationToggle) {
+    notificationToggle.addEventListener("click", function(event) {
+        event.stopPropagation();
+        const isOpen = notificationPanel && !notificationPanel.hidden;
+        setNotificationOpen(!isOpen);
+    });
+}
+
+if (markAllReadBtn) {
+    markAllReadBtn.addEventListener("click", function() {
+        dataNotifikasi = dataNotifikasi.map(function(item) {
+            return Object.assign({}, item, { dibaca: true });
+        });
+        localStorage.setItem("notifikasiTemuBarang", JSON.stringify(dataNotifikasi));
+        renderNotifikasi();
+    });
+}
+
+document.addEventListener("click", function(event) {
+    if (
+        notificationPanel &&
+        !notificationPanel.hidden &&
+        !notificationPanel.contains(event.target) &&
+        notificationToggle &&
+        !notificationToggle.contains(event.target)
+    ) {
+        setNotificationOpen(false);
+    }
+});
+
+renderNotifikasi();
 
 sidebarLinks.forEach(function(link) {
     link.addEventListener("click", function() {

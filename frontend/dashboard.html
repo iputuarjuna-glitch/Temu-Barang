@@ -28,7 +28,47 @@
             </button>
             <h1>TEMU BARANG</h1>
         </div>
-        <a href="index.html">Kembali ke Beranda</a>
+        <div class="header-actions">
+            <div class="notification-wrapper">
+                <button
+                    type="button"
+                    id="notificationToggle"
+                    class="notification-toggle"
+                    aria-label="Buka pusat notifikasi"
+                    aria-expanded="false"
+                    aria-controls="notificationPanel"
+                >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span id="notificationBadge" class="notification-badge" hidden>0</span>
+                </button>
+
+                <div id="notificationPanel" class="notification-panel" role="region" aria-label="Pusat Notifikasi" hidden>
+                    <div class="notification-panel-header">
+                        <h2>Notifikasi</h2>
+                        <button type="button" id="markAllReadBtn" class="notification-mark-btn" hidden>
+                            Tandai semua dibaca
+                        </button>
+                    </div>
+                    <div id="notificationList" class="notification-list">
+                        <div class="notification-empty">
+                            <span class="notification-empty-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                </svg>
+                            </span>
+                            <p class="notification-empty-title">Belum Ada Notifikasi</p>
+                            <p class="notification-empty-desc">Semua pembaruan terkait laporan Anda akan muncul di sini.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html">Kembali ke Beranda</a>
+        </div>
     </header>
 
     <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
