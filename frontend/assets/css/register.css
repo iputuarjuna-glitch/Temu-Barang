@@ -93,11 +93,6 @@ body {
     margin-top: 8px;
 }
 
-#pesanError {
-    margin-top: 15px;
-    color: var(--color-danger);
-}
-
 @media (max-width: 480px) {
     .register-container {
         padding: 28px 22px;

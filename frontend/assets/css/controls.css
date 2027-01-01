@@ -72,6 +72,82 @@ textarea:disabled {
 
 input[aria-invalid="true"],
 select[aria-invalid="true"],
-textarea[aria-invalid="true"] {
+textarea[aria-invalid="true"],
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid,
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
     border-color: var(--color-danger);
+    background-color: var(--color-danger-bg);
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus,
+input.is-invalid:focus,
+select.is-invalid:focus,
+textarea.is-invalid:focus,
+input:user-invalid:focus,
+select:user-invalid:focus,
+textarea:user-invalid:focus {
+    border-color: var(--color-danger);
+    box-shadow: var(--shadow-focus-danger);
+}
+
+input[aria-invalid="false"],
+select[aria-invalid="false"],
+textarea[aria-invalid="false"],
+input.is-valid,
+select.is-valid,
+textarea.is-valid {
+    border-color: var(--color-primary);
+    background-color: var(--color-background);
+}
+
+input[aria-invalid="false"]:focus,
+select[aria-invalid="false"]:focus,
+textarea[aria-invalid="false"]:focus,
+input.is-valid:focus,
+select.is-valid:focus,
+textarea.is-valid:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+}
+
+#pesanError:empty,
+.form-message:empty {
+    display: none;
+}
+
+#pesanError:not(:empty),
+.form-message:not(:empty) {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-danger-border);
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: left;
+    word-break: break-word;
+}
+
+#pesanError[style*="green"],
+.form-message.is-success {
+    color: var(--color-primary-active) !important;
+    background-color: var(--color-background-muted);
+    border-color: var(--color-primary-light);
+}
+
+@media (max-width: 480px) {
+    #pesanError:not(:empty),
+    .form-message:not(:empty) {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
 }
