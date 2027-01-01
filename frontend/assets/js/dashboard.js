@@ -21,8 +21,11 @@ barangHilang.textContent = jumlahHilang;
 barangDitemukan.textContent = jumlahDitemukan;
 
 const tabelLaporanBody = document.getElementById("tabelLaporanBody");
+const cariLaporanDashboard = document.getElementById("cariLaporanDashboard");
+const filterStatusDashboard = document.getElementById("filterStatusDashboard");
+const resetFilterDashboard = document.getElementById("resetFilterDashboard");
 
-function renderTabelLaporan(daftar) {
+function renderTabelLaporan(daftar, adaFilterAktif) {
     if (!tabelLaporanBody) {
         return;
     }
@@ -34,7 +37,9 @@ function renderTabelLaporan(daftar) {
         const emptyCell = document.createElement("td");
         emptyCell.colSpan = 5;
         emptyCell.className = "table-empty";
-        emptyCell.textContent = "Belum ada laporan barang tercatat.";
+        emptyCell.textContent = adaFilterAktif
+            ? "Tidak ada laporan yang sesuai pencarian atau filter."
+            : "Belum ada laporan barang tercatat.";
         emptyRow.appendChild(emptyCell);
         tabelLaporanBody.appendChild(emptyRow);
         return;
@@ -71,7 +76,52 @@ function renderTabelLaporan(daftar) {
     });
 }
 
-renderTabelLaporan(dataLaporan);
+function terapkanFilterTabel() {
+    const kataKunci = cariLaporanDashboard
+        ? cariLaporanDashboard.value.trim().toLowerCase()
+        : "";
+    const statusDipilih = filterStatusDashboard
+        ? filterStatusDashboard.value
+        : "";
+    const adaFilterAktif = kataKunci !== "" || statusDipilih !== "";
+
+    const hasilFilter = dataLaporan.filter(function(laporan) {
+        const nama = (laporan.nama || "").toLowerCase();
+        const lokasi = (laporan.lokasi || "").toLowerCase();
+        const cocokKataKunci =
+            kataKunci === "" ||
+            nama.includes(kataKunci) ||
+            lokasi.includes(kataKunci);
+        const cocokStatus =
+            statusDipilih === "" || laporan.status === statusDipilih;
+
+        return cocokKataKunci && cocokStatus;
+    });
+
+    renderTabelLaporan(hasilFilter, adaFilterAktif);
+}
+
+if (cariLaporanDashboard) {
+    cariLaporanDashboard.addEventListener("input", terapkanFilterTabel);
+}
+
+if (filterStatusDashboard) {
+    filterStatusDashboard.addEventListener("change", terapkanFilterTabel);
+}
+
+if (resetFilterDashboard) {
+    resetFilterDashboard.addEventListener("click", function() {
+        if (cariLaporanDashboard) {
+            cariLaporanDashboard.value = "";
+        }
+        if (filterStatusDashboard) {
+            filterStatusDashboard.value = "";
+        }
+        terapkanFilterTabel();
+    });
+}
+
+terapkanFilterTabel();
 
 const sidebar = document.getElementById("dashboardSidebar");
 const sidebarToggle = document.getElementById("sidebarToggle");

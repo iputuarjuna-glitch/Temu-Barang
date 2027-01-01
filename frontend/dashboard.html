@@ -169,6 +169,35 @@
                     <a href="index.html#laporan" class="table-action-link">Lihat Semua</a>
                 </div>
 
+                <div class="table-controls">
+                    <div class="table-search">
+                        <span class="table-search-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                        <input
+                            type="search"
+                            id="cariLaporanDashboard"
+                            placeholder="Cari nama atau lokasi barang..."
+                            aria-label="Cari laporan barang"
+                        >
+                    </div>
+
+                    <div class="table-filter-group">
+                        <select id="filterStatusDashboard" aria-label="Filter status barang">
+                            <option value="">Semua Status</option>
+                            <option value="Hilang">Barang Hilang</option>
+                            <option value="Ditemukan">Barang Ditemukan</option>
+                        </select>
+
+                        <button type="button" id="resetFilterDashboard" class="table-reset-btn">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
                 <div class="table-responsive">
                     <table class="dashboard-table">
                         <thead>

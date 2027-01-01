@@ -325,6 +325,81 @@ body {
     text-decoration: underline;
 }
 
+.table-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.table-search {
+    position: relative;
+    flex: 1 1 260px;
+}
+
+.table-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.table-search:focus-within .table-search-icon {
+    color: var(--color-primary);
+}
+
+.table-search input {
+    width: 100%;
+    padding: 10px 14px 10px 42px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.table-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-filter-group select {
+    min-width: 170px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.table-reset-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--button-transition);
+    white-space: nowrap;
+}
+
+.table-reset-btn:hover {
+    background: var(--color-background-muted);
+    color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.table-reset-btn:active {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
 .table-responsive {
     width: 100%;
     overflow-x: auto;
@@ -491,6 +566,25 @@ body {
         padding: 20px 18px;
     }
 
+    .table-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-search {
+        flex: none;
+        width: 100%;
+    }
+
+    .table-filter-group {
+        width: 100%;
+    }
+
+    .table-filter-group select {
+        flex: 1;
+        min-width: 0;
+    }
+
     .dashboard-table thead th,
     .dashboard-table tbody td {
         padding: 12px;
@@ -528,5 +622,14 @@ body {
 
     .summary-section {
         grid-template-columns: 1fr;
+    }
+
+    .table-filter-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-reset-btn {
+        width: 100%;
     }
 }
