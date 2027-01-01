@@ -137,6 +137,7 @@ function setSidebarOpen(isOpen) {
     sidebar.classList.toggle("open", isOpen);
     sidebarToggle.setAttribute("aria-expanded", String(isOpen));
     sidebarBackdrop.hidden = !isOpen;
+    document.body.style.overflow = isOpen ? "hidden" : "";
 }
 
 if (sidebarToggle) {
