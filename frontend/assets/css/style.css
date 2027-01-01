@@ -112,7 +112,7 @@ header {
     min-height: 430px;
     display: flex;
     align-items: center;
-    padding: 70px max(var(--container-padding), calc((100% - var(--container-max-width)) / 2));
+    padding: 70px var(--container-gutter);
     background: linear-gradient(120deg, var(--color-primary), var(--color-primary-light));
     color: var(--color-surface);
 }
@@ -150,7 +150,7 @@ header {
 
 /* ABOUT */
 .about {
-    padding: 70px max(var(--container-padding), calc((100% - var(--container-max-width)) / 2));
+    padding: 70px var(--container-gutter);
     text-align: center;
 }
 
@@ -170,7 +170,7 @@ header {
 
 /* REPORTS */
 .reports {
-    padding: 70px max(var(--container-padding), calc((100% - var(--container-max-width)) / 2));
+    padding: 70px var(--container-gutter);
     text-align: center;
     background-color: var(--color-background-muted);
     flex: 1;

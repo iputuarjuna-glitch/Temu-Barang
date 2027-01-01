@@ -19,6 +19,7 @@
     --shadow-focus: 0 0 5px rgba(5, 150, 105, 0.3);
     --container-max-width: 1200px;
     --container-padding: 20px;
+    --container-gutter: max(var(--container-padding), calc((100% - var(--container-max-width)) / 2 + var(--container-padding)));
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 12px;
