@@ -1,0 +1,28 @@
+button,
+.btn-main,
+.btn-login,
+.btn-register,
+.nav-button a:not(.btn-login):not(.btn-register),
+.dashboard-header a,
+.dashboard-menu a {
+    min-height: var(--button-height);
+    font-family: inherit;
+    line-height: 1.25;
+}
+
+button:focus-visible,
+.btn-main:focus-visible,
+.btn-login:focus-visible,
+.btn-register:focus-visible,
+.nav-button a:focus-visible,
+.dashboard-header a:focus-visible,
+.dashboard-menu a:focus-visible {
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 3px;
+}
+
+button:disabled,
+#tutupDetail:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
