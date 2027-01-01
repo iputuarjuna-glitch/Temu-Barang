@@ -147,15 +147,34 @@ filterStatus.addEventListener("change", filterLaporan);
 
 const modalDetail = document.getElementById("modalDetail");
 const tutupDetail = document.getElementById("tutupDetail");
+const tutupDetailHeader = document.getElementById("tutupDetailHeader");
+
+function tutupModalDetail() {
+    if (modalDetail) {
+        modalDetail.style.display = "none";
+    }
+}
 
 tutupDetail.addEventListener("click", function(event) {
     event.preventDefault();
-
-    modalDetail.style.display = "none";
+    tutupModalDetail();
 });
+
+if (tutupDetailHeader) {
+    tutupDetailHeader.addEventListener("click", function(event) {
+        event.preventDefault();
+        tutupModalDetail();
+    });
+}
 
 modalDetail.addEventListener("click", function(event) {
     if (event.target === modalDetail) {
-        modalDetail.style.display = "none";
+        tutupModalDetail();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && modalDetail && modalDetail.style.display === "flex") {
+        tutupModalDetail();
     }
 });
