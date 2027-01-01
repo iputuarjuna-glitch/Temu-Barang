@@ -7,14 +7,14 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f0f4f8;
-    color: #333;
+    background: var(--color-background-auth);
+    color: var(--color-text-strong);
     min-height: 100vh;
 }
 
 .dashboard-header {
-    background: #2563eb;
-    color: white;
+    background: var(--color-action);
+    color: var(--color-white);
     padding: 20px 8%;
     display: flex;
     justify-content: space-between;
@@ -26,15 +26,15 @@ body {
 }
 
 .dashboard-header a {
-    color: white;
+    color: var(--color-white);
     text-decoration: none;
-    background: #1d4ed8;
+    background: var(--color-action-hover);
     padding: 10px 16px;
     border-radius: 6px;
 }
 
 .dashboard-header a:hover {
-    background: #1e40af;
+    background: var(--color-action-active);
 }
 
 .dashboard-container {
@@ -50,11 +50,11 @@ body {
 .welcome-section h2 {
     font-size: 28px;
     margin-bottom: 10px;
-    color: #1e3a8a;
+    color: var(--color-action-heading);
 }
 
 .welcome-section p {
-    color: #666;
+    color: var(--color-text-muted);
 }
 
 .summary-section {
@@ -65,30 +65,30 @@ body {
 }
 
 .summary-card {
-    background: white;
+    background: var(--color-white);
     padding: 25px;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-card);
     text-align: center;
 }
 
 .summary-card h3 {
     font-size: 16px;
-    color: #666;
+    color: var(--color-text-muted);
     margin-bottom: 15px;
 }
 
 .summary-card p {
     font-size: 32px;
     font-weight: bold;
-    color: #2563eb;
+    color: var(--color-action);
 }
 
 .dashboard-menu {
-    background: white;
+    background: var(--color-white);
     padding: 25px;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-card);
 }
 
 .dashboard-menu h2 {
@@ -97,8 +97,8 @@ body {
 
 .dashboard-menu a {
     display: inline-block;
-    background: #2563eb;
-    color: white;
+    background: var(--color-action);
+    color: var(--color-white);
     text-decoration: none;
     padding: 12px 18px;
     border-radius: 6px;
@@ -106,7 +106,7 @@ body {
 }
 
 .dashboard-menu a:hover {
-    background: #1d4ed8;
+    background: var(--color-action-hover);
 }
 
 @media (max-width: 768px) {
