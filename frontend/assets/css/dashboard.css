@@ -322,7 +322,7 @@ body {
 .dashboard-layout {
     width: 100%;
     max-width: var(--container-max-width);
-    margin: 36px auto;
+    margin: var(--space-8) auto;
     padding: 0 var(--container-padding);
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);
@@ -907,7 +907,7 @@ body {
 
     .dashboard-layout {
         grid-template-columns: 1fr;
-        margin: 28px auto;
+        margin: var(--space-6) auto;
     }
 
     .dashboard-sidebar {

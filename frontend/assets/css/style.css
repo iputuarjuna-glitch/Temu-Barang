@@ -154,7 +154,7 @@ header {
     min-height: 430px;
     display: flex;
     align-items: center;
-    padding: 70px var(--container-gutter);
+    padding: var(--section-padding-y) var(--container-gutter);
     background: linear-gradient(120deg, var(--color-primary), var(--color-primary-light));
     color: var(--color-surface);
 }
@@ -203,14 +203,14 @@ header {
 
 /* ABOUT */
 .about {
-    padding: 70px var(--container-gutter);
+    padding: var(--section-padding-y) var(--container-gutter);
     text-align: center;
 }
 
 .about h2,
 .reports h2 {
     font-size: 30px;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-4);
     color: var(--color-primary);
 }
 
@@ -223,7 +223,7 @@ header {
 
 /* REPORTS */
 .reports {
-    padding: 70px var(--container-gutter);
+    padding: var(--section-padding-y) var(--container-gutter);
     text-align: center;
     background-color: var(--color-background-muted);
     flex: 1;
@@ -238,7 +238,7 @@ header {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: var(--grid-gap);
     max-width: var(--container-max-width);
-    margin: 35px auto 0;
+    margin: var(--space-8) auto 0;
 }
 
 .report-card {
@@ -286,8 +286,8 @@ header {
 
 /* FORM LAPORAN */
 .form-laporan {
-    max-width: 520px;
-    margin: 30px auto;
+    max-width: var(--form-max-width);
+    margin: var(--space-8) auto var(--space-6);
     padding: var(--card-padding);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border-subtle);
@@ -295,7 +295,7 @@ header {
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-4);
 }
 
 .form-group {
@@ -350,8 +350,8 @@ header {
 
 /* PENCARIAN LAPORAN */
 .search-box {
-    max-width: 520px;
-    margin: 30px auto 15px;
+    max-width: var(--form-max-width);
+    margin: var(--space-6) auto var(--space-3);
 }
 
 .search-box input {
@@ -363,8 +363,8 @@ header {
 
 /* FILTER STATUS BARANG */
 .filter-box {
-    max-width: 520px;
-    margin: 0 auto 30px;
+    max-width: var(--form-max-width);
+    margin: 0 auto var(--space-8);
 }
 
 .filter-box select {
@@ -572,7 +572,7 @@ footer {
     background-color: var(--color-primary-dark);
     color: var(--color-surface);
     text-align: center;
-    padding: 25px var(--container-padding);
+    padding: var(--space-6) var(--container-padding);
     margin-top: auto;
 }
 
@@ -602,7 +602,7 @@ footer {
 
     .hero {
         min-height: 360px;
-        padding: 56px var(--container-padding);
+        padding: var(--section-padding-y-sm) var(--container-padding);
     }
 
     .hero h1 {
@@ -611,7 +611,7 @@ footer {
 
     .about,
     .reports {
-        padding: 50px var(--container-padding);
+        padding: var(--section-padding-y-sm) var(--container-padding);
     }
 
     .report-container {
