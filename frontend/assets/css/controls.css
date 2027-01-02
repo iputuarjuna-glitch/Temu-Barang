@@ -96,6 +96,104 @@ small,
     color: var(--color-text-muted);
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -48px;
+    left: 16px;
+    z-index: 1100;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary-dark);
+    color: var(--color-surface);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+    top: 12px;
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: 2px;
+}
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    letter-spacing: var(--letter-spacing-normal);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+h2 {
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4 {
+    font-size: 1.125rem;
+}
+
+h5 {
+    font-size: 1rem;
+}
+
+h6 {
+    font-size: 0.875rem;
+}
+
+p {
+    line-height: var(--line-height-base);
+}
+
+label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-text);
+}
+
+small,
+.caption,
+.helper-text {
+    font-size: var(--font-size-xs);
+    line-height: 1.45;
+    color: var(--color-text-muted);
+}
+
 button,
 .btn,
 .btn-main,
@@ -722,115 +820,31 @@ button.is-loading::before {
     button.is-loading::before,
     #pesanError:not(:empty),
     .form-message:not(:empty),
-    .alert {
+    .alert,
+    .modal-detail,
+    .modal-content,
+    .summary-card p.is-loading,
+    .table-skeleton-line {
         animation: none;
     }
 
-    .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
+    .summary-card p.is-loading,
+    .table-skeleton-line {
+        background-position: 0;
+    }
 
-.skip-link {
-    position: absolute;
-    top: -48px;
-    left: 16px;
-    z-index: 1100;
-    padding: 10px 16px;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-primary-dark);
-    color: var(--color-surface);
-    font-size: var(--font-size-sm);
-    font-weight: 700;
-    text-decoration: none;
-    transition: top 0.15s ease;
-}
-
-.skip-link:focus {
-    top: 12px;
-    outline: 3px solid var(--color-primary-light);
-    outline-offset: 2px;
-}
-
-body {
-    font-family: var(--font-family-base);
-    font-size: var(--font-size-base);
-    line-height: var(--line-height-base);
-    letter-spacing: var(--letter-spacing-normal);
-    color: var(--color-text);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    color: var(--color-primary-dark);
-    font-weight: 700;
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
-}
-
-h1 {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-h2 {
-    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-}
-
-h3 {
-    font-size: 1.25rem;
-}
-
-h4 {
-    font-size: 1.125rem;
-}
-
-h5 {
-    font-size: 1rem;
-}
-
-h6 {
-    font-size: 0.875rem;
-}
-
-p {
-    line-height: var(--line-height-base);
-}
-
-label {
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--color-text);
-}
-
-small,
-.caption,
-.helper-text {
-    font-size: var(--font-size-xs);
-    line-height: 1.45;
-    color: var(--color-text-muted);
-}
-
-button,
+    button,
     .btn,
     .btn-main,
     .btn-login,
     .btn-register,
     .dashboard-menu a,
-    .empty-state-btn {
+    .empty-state-btn,
+    .card,
+    .skip-link,
+    .report-card,
+    .summary-card,
+    .dashboard-sidebar {
         transition: none;
     }
 }

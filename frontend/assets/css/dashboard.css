@@ -5,10 +5,7 @@
 }
 
 body {
-    font-family: var(--font-family-base);
     background: var(--color-background);
-    color: var(--color-text);
-    line-height: var(--line-height-base);
     min-height: 100vh;
 }
 
@@ -1066,13 +1063,5 @@ body {
 
     .table-skeleton {
         gap: 12px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .summary-card p.is-loading,
-    .table-skeleton-line {
-        animation: none;
-        background-position: 0;
     }
 }

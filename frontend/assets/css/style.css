@@ -10,10 +10,7 @@ html {
 }
 
 body {
-    font-family: var(--font-family-base);
     background-color: var(--color-background);
-    color: var(--color-text);
-    line-height: var(--line-height-base);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -552,13 +549,6 @@ header {
     cursor: pointer;
     font-weight: bold;
     transition: var(--button-transition);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .modal-detail,
-    .modal-content {
-        animation: none;
-    }
 }
 
 #tutupDetail:hover {
