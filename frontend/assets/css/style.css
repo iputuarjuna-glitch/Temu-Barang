@@ -139,7 +139,7 @@ header {
 .btn-register:hover {
     background-color: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    box-shadow: var(--shadow-button-primary);
     transform: translateY(-1px);
 }
 
@@ -187,14 +187,14 @@ header {
     border-radius: var(--radius-sm);
     text-decoration: none;
     font-weight: bold;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-card);
     transition: var(--button-transition);
 }
 
 .btn-main:hover {
     background-color: var(--color-background-muted);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    box-shadow: var(--shadow-dialog);
 }
 
 .btn-main:hover {
@@ -338,7 +338,7 @@ header {
 
 .form-laporan button:hover {
     background-color: var(--color-primary-hover);
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    box-shadow: var(--shadow-button-primary);
     transform: translateY(-1px);
 }
 
@@ -391,7 +391,7 @@ header {
 
 .detail-button:hover {
     background-color: var(--color-primary-hover);
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    box-shadow: var(--shadow-button-primary);
     transform: translateY(-1px);
 }
 
@@ -552,7 +552,7 @@ header {
 
 #tutupDetail:hover {
     background-color: var(--color-danger-hover);
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+    box-shadow: var(--shadow-button-danger);
     transform: translateY(-1px);
 }
 

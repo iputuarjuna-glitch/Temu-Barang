@@ -6,7 +6,7 @@
 
 body {
     font-family: var(--font-family-base);
-    background: radial-gradient(circle at top right, rgba(52, 211, 153, 0.16), transparent 45%), linear-gradient(135deg, var(--color-background) 0%, var(--color-background-muted) 100%);
+    background: radial-gradient(circle at top right, var(--color-primary-glow), transparent 45%), linear-gradient(135deg, var(--color-background) 0%, var(--color-background-muted) 100%);
     color: var(--color-text);
     line-height: var(--line-height-base);
     min-height: 100vh;
@@ -91,7 +91,7 @@ body {
 
 .login-container button:hover {
     background: var(--color-primary-hover);
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    box-shadow: var(--shadow-button-primary);
     transform: translateY(-1px);
 }
 
