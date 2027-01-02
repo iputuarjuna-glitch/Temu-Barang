@@ -89,4 +89,42 @@ try {
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Terjadi kesalahan server: ' . $e->getMessage()]);
+
+    // Ambil 1 laporan berdasarkan ID
+    public function getById($id) {
+        $query = "SELECT * FROM laporan_barang WHERE id = :id LIMIT 1";
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Update data laporan berdasarkan ID
+    public function update($id) {
+        $query = "UPDATE laporan_barang
+                  SET nama = :nama,
+                      status = :status,
+                      lokasi = :lokasi,
+                      deskripsi = :deskripsi,
+                      tanggal = :tanggal
+                  WHERE id = :id";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':nama', $this->getNama());
+        $stmt->bindValue(':status', $this->getStatus());
+        $stmt->bindValue(':lokasi', $this->getLokasi());
+        $stmt->bindValue(':deskripsi', $this->getDeskripsi());
+        $stmt->bindValue(':tanggal', $this->getTanggal());
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+
+        return $stmt->execute();
+    }
+
+    // Hapus laporan berdasarkan ID
+    public function hapus($id) {
+        $query = "DELETE FROM laporan_barang WHERE id = :id";
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        return $stmt->execute();
+    }
 }
