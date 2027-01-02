@@ -705,3 +705,33 @@ footer {
         font-size: 13px;
     }
 }
+
+/* Logo dan Identitas TEMU BARANG */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text span {
+    color: #D62828;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo-text small {
+    color: #F28C28;
+    font-size: 10px;
+    font-weight: 600;
+}
