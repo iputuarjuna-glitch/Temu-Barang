@@ -188,3 +188,34 @@ body {
         padding-top: 14px;
     }
 }
+
+/* Identitas dan ukuran logo pada halaman Register */
+.login-brand {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-brand img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.login-brand h1 {
+    display: table;
+    margin: 4px auto;
+    padding: 6px 14px;
+    color: var(--color-primary);
+    font-size: 22px;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.login-brand p {
+    color: var(--color-primary-light);
+    font-size: 11px;
+    font-weight: 600;
+    margin: 4px 0 0;
+    font-style: normal;
+}
