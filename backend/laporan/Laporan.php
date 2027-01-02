@@ -1,88 +1,92 @@
 <?php
+header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST');
 
-require_once __DIR__ . "/Barang.php";
+require_once __DIR__ . '/../config/Database.php';
+require_once __DIR__ . '/Laporan.php';
 
-class Laporan extends Barang {
-    private ?PDO $conn;
-    private string $tableName = "laporan_barang";
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Metode tidak diizinkan. Gunakan POST.']);
+    exit;
+}
 
-    private ?int $id = null;
-    private string $status;
+// Ambil data dari form-data ($_POST)
+$nama      = trim($_POST['nama'] ?? '');
+$status    = trim($_POST['status'] ?? '');
+$lokasi    = trim($_POST['lokasi'] ?? '');
+$deskripsi = trim($_POST['deskripsi'] ?? '');
+$tanggal   = trim($_POST['tanggal'] ?? date('Y-m-d'));
 
-    public function __construct(
-        ?PDO $db,
-        string $nama = "",
-        string $status = "",
-        string $lokasi = "",
-        string $deskripsi = "",
-        string $tanggal = ""
-    ) {
-        parent::__construct($nama, $lokasi, $deskripsi, $tanggal);
-        $this->conn = $db;
-        $this->setStatus($status);
+if ($nama === '' || $status === '' || $lokasi === '' || $deskripsi === '') {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Semua field wajib diisi.']);
+    exit;
+}
+
+// Proses upload foto (opsional)
+$namaFileFoto = null;
+if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
+    $fileTmp   = $_FILES['foto']['tmp_name'];
+    $fileName  = $_FILES['foto']['name'];
+    $fileSize  = $_FILES['foto']['size'];
+    $ext       = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+    $allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
+    $maxSize    = 2 * 1024 * 1024; // 2 MB
+
+    if (!in_array($ext, $allowedExt)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.']);
+        exit;
     }
 
-    // Setter & Getter khusus Laporan
-    public function setStatus(string $status): void {
-        $statusBersih = htmlspecialchars(strip_tags(trim($status)));
-        $this->status = in_array($statusBersih, ["Hilang", "Ditemukan"], true)
-            ? $statusBersih
-            : "Hilang";
+    if ($fileSize > $maxSize) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Ukuran foto maksimal 2 MB.']);
+        exit;
     }
 
-    public function getStatus(): string {
-        return $this->status;
+    $uploadDir = __DIR__ . '/../uploads/';
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
     }
 
-    public function getId(): ?int {
-        return $this->id;
+    $namaFileFoto = uniqid('barang_', true) . '.' . $ext;
+    $tujuan = $uploadDir . $namaFileFoto;
+
+    if (!move_uploaded_file($fileTmp, $tujuan)) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => 'Gagal menyimpan file foto.']);
+        exit;
     }
+}
 
-    // Polymorphism: Override method getInfoSingkat() dari class Barang
-    public function getInfoSingkat(): string {
-        return "[{$this->status}] " . parent::getInfoSingkat();
+try {
+    $database = new Database();
+    $db = $database->getConnection();
+
+    $laporan = new Laporan($db);
+    $laporan->setNama($nama);
+    $laporan->setStatus($status);
+    $laporan->setLokasi($lokasi);
+    $laporan->setDeskripsi($deskripsi);
+    $laporan->setTanggal($tanggal);
+    $laporan->setFoto($namaFileFoto);
+
+    if ($laporan->simpan()) {
+        http_response_code(201);
+        echo json_encode([
+            'success' => true,
+            'message' => 'Laporan berhasil ditambahkan.',
+            'foto'    => $namaFileFoto
+        ]);
+    } else {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => 'Gagal menyimpan laporan ke database.']);
     }
-
-    // Simpan laporan baru ke database
-    public function create(): bool {
-        if (!$this->conn) {
-            return false;
-        }
-
-        $query = "INSERT INTO {$this->tableName} (nama, status, lokasi, deskripsi, tanggal)
-                  VALUES (:nama, :status, :lokasi, :deskripsi, :tanggal)";
-        $stmt = $this->conn->prepare($query);
-
-        $stmt->bindParam(":nama", $this->nama);
-        $stmt->bindParam(":status", $this->status);
-        $stmt->bindParam(":lokasi", $this->lokasi);
-        $stmt->bindParam(":deskripsi", $this->deskripsi);
-        $stmt->bindParam(":tanggal", $this->tanggal);
-
-        return $stmt->execute();
-    }
-
-    // Ambil seluruh laporan (bisa difilter berdasarkan status)
-    public function getAll(?string $filterStatus = null): array {
-        if (!$this->conn) {
-            return [];
-        }
-
-        if ($filterStatus && in_array($filterStatus, ["Hilang", "Ditemukan"], true)) {
-            $query = "SELECT id, nama, status, lokasi, deskripsi, tanggal
-                      FROM {$this->tableName}
-                      WHERE status = :status
-                      ORDER BY id DESC";
-            $stmt = $this->conn->prepare($query);
-            $stmt->bindParam(":status", $filterStatus);
-            $stmt->execute();
-        } else {
-            $query = "SELECT id, nama, status, lokasi, deskripsi, tanggal
-                      FROM {$this->tableName}
-                      ORDER BY id DESC";
-            $stmt = $this->conn->query($query);
-        }
-
-        return $stmt->fetchAll();
-    }
+} catch (Exception $e) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Terjadi kesalahan server: ' . $e->getMessage()]);
 }
