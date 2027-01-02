@@ -188,3 +188,30 @@ body {
         padding-top: 14px;
     }
 }
+
+/* Identitas TEMU BARANG pada halaman Login */
+.login-brand {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-brand img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.login-brand h1 {
+    color: #D62828;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.login-brand p {
+    color: #F28C28;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 5px 0;
+}
