@@ -200,3 +200,35 @@ if (homeTotalLaporan && homeBarangHilang && homeBarangDitemukan) {
         }).length
     );
 }
+
+// Logika perpindahan tab di halaman Laporan Barang
+const tabDaftar = document.getElementById("tabDaftar");
+const tabForm = document.getElementById("tabForm");
+const panelDaftar = document.getElementById("panelDaftar");
+const panelForm = document.getElementById("panelForm");
+
+function aktifkanTab(tabAktif) {
+    if (!tabDaftar || !tabForm || !panelDaftar || !panelForm) {
+        return;
+    }
+
+    const tampilDaftar = tabAktif === "daftar";
+
+    tabDaftar.classList.toggle("active", tampilDaftar);
+    tabDaftar.setAttribute("aria-selected", String(tampilDaftar));
+    panelDaftar.hidden = !tampilDaftar;
+
+    tabForm.classList.toggle("active", !tampilDaftar);
+    tabForm.setAttribute("aria-selected", String(!tampilDaftar));
+    panelForm.hidden = tampilDaftar;
+}
+
+if (tabDaftar && tabForm) {
+    tabDaftar.addEventListener("click", function() {
+        aktifkanTab("daftar");
+    });
+
+    tabForm.addEventListener("click", function() {
+        aktifkanTab("form");
+    });
+}
