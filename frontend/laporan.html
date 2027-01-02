@@ -93,7 +93,7 @@
 
             <!-- Panel 2: Form Tambah Laporan -->
             <div id="panelForm" class="tab-panel" role="tabpanel" aria-labelledby="tabForm" hidden>
-                <form id="formLaporan" class="form-laporan">
+                <form id="formLaporan" class="form-laporan" enctype="multipart/form-data">
                     <input
                         type="text"
                         id="namaBarang"
@@ -135,6 +135,34 @@
                             name="tanggal"
                             required
                         >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Kejadian</label>
+                        <input
+                            type="date"
+                            id="tanggal"
+                            name="tanggal"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foto">Foto Barang (Opsional — JPG, PNG, WEBP, maks. 2 MB)</label>
+                        <input
+                            type="file"
+                            id="foto"
+                            name="foto"
+                            accept="image/jpeg, image/png, image/webp"
+                        >
+                        <div id="preview-container" style="margin-top: 10px; display: none;">
+                            <img
+                                id="preview-foto"
+                                src=""
+                                alt="Preview Foto Barang"
+                                style="max-width: 240px; border-radius: 8px; border: 1px solid #ddd;"
+                            >
+                        </div>
                     </div>
 
                     <button type="submit">Tambah Laporan</button>

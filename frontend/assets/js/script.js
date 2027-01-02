@@ -232,3 +232,20 @@ if (tabDaftar && tabForm) {
         aktifkanTab("form");
     });
 }
+
+const inputFoto = document.getElementById("foto");
+const previewContainer = document.getElementById("preview-container");
+const previewFoto = document.getElementById("preview-foto");
+
+if (inputFoto && previewContainer && previewFoto) {
+    inputFoto.addEventListener("change", () => {
+        const file = inputFoto.files[0];
+        if (file) {
+            previewFoto.src = URL.createObjectURL(file);
+            previewContainer.style.display = "block";
+        } else {
+            previewFoto.src = "";
+            previewContainer.style.display = "none";
+        }
+    });
+}
