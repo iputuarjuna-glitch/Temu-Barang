@@ -15,6 +15,12 @@
     --color-danger-hover: #b91c1c;
     --color-danger-bg: #fef2f2;
     --color-danger-border: #fca5a5;
+    --color-warning: #b45309;
+    --color-warning-bg: #fffbeb;
+    --color-warning-border: #fcd34d;
+    --color-info: #0f766e;
+    --color-info-bg: #f0fdfa;
+    --color-info-border: #5eead4;
     --color-overlay: rgba(0, 0, 0, 0.5);
     --shadow-header: 0 2px 10px rgba(0, 0, 0, 0.08);
     --shadow-card: 0 3px 12px rgba(0, 0, 0, 0.08);
