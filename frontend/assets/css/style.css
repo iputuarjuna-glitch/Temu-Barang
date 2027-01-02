@@ -236,14 +236,14 @@ header {
 .report-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
+    gap: var(--grid-gap);
     max-width: var(--container-max-width);
     margin: 35px auto 0;
 }
 
 .report-card {
     background-color: var(--color-surface);
-    padding: 24px 22px;
+    padding: var(--card-padding);
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border-subtle);
     border-top: 4px solid var(--color-primary);
@@ -288,8 +288,9 @@ header {
 .form-laporan {
     max-width: 520px;
     margin: 30px auto;
-    padding: 28px;
+    padding: var(--card-padding);
     background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
     display: flex;
@@ -613,8 +614,13 @@ footer {
         padding: 50px var(--container-padding);
     }
 
+    .report-container {
+        gap: var(--grid-gap-sm);
+    }
+
+    .report-card,
     .form-laporan {
-        padding: 22px 18px;
+        padding: var(--card-padding-sm);
     }
 }
 

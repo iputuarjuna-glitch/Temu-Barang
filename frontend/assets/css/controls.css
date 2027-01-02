@@ -477,6 +477,55 @@ form textarea:required:valid:not([aria-invalid="true"]):focus {
     pointer-events: auto;
 }
 
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: var(--card-padding);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: var(--card-transition);
+}
+
+.card--interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-primary-light);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+@media (max-width: 560px) {
+    .card {
+        padding: var(--card-padding-sm);
+    }
+}
+
 @media (max-width: 480px) {
     input:not([type="checkbox"]):not([type="radio"]),
     select,

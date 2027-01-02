@@ -41,6 +41,10 @@
     --container-max-width: 1200px;
     --container-padding: 20px;
     --container-gutter: max(var(--container-padding), calc((100% - var(--container-max-width)) / 2 + var(--container-padding)));
+    --card-padding: 24px;
+    --card-padding-sm: 18px;
+    --grid-gap: 24px;
+    --grid-gap-sm: 16px;
     --button-height: 44px;
     --input-height: 44px;
     --button-transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
