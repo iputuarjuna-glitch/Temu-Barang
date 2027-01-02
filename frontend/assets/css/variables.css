@@ -1,9 +1,9 @@
 :root {
-    --color-primary: #047857;
-    --color-primary-hover: #065f46;
-    --color-primary-active: #064e3b;
-    --color-primary-dark: #022c22;
-    --color-primary-light: #34d399;
+    --color-primary: #D62828;
+    --color-primary-hover: #B71C1C;
+    --color-primary-active: #8E0000;
+    --color-primary-dark: #1F1F1F;
+    --color-primary-light: #FFC300;
     --color-background: #f4fbf8;
     --color-background-muted: #e6f6ef;
     --color-surface: #ffffff;
