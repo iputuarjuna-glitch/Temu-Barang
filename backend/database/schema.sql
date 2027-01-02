@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS laporan_barang (
     status ENUM('Hilang', 'Ditemukan') NOT NULL,
     lokasi VARCHAR(150) NOT NULL,
     deskripsi TEXT NOT NULL,
+    foto VARCHAR(255) NULL
     tanggal DATE NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
