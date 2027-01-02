@@ -361,8 +361,8 @@ body {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    min-height: 36px;
+    width: 44px;
+    min-height: 44px;
     border: none;
     border-radius: var(--radius-sm);
     background: transparent;

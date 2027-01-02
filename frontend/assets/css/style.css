@@ -59,17 +59,27 @@ header {
 }
 
 .nav-menu a {
-    display: block;
-    padding: 8px 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--button-height);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
     text-decoration: none;
     color: var(--color-text);
     font-weight: bold;
     white-space: nowrap;
-    transition: color 0.2s ease;
+    transition: var(--button-transition);
 }
 
 .nav-menu a:hover {
     color: var(--color-primary);
+    background-color: var(--color-background-muted);
+}
+
+.nav-menu a:focus-visible {
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 2px;
 }
 
 .nav-button {
@@ -676,8 +686,10 @@ footer {
     }
 
     .nav-menu a {
-        padding: 8px 2px;
-        font-size: 14px;
+        width: 100%;
+        min-height: 40px;
+        padding: 6px 4px;
+        font-size: 13px;
         line-height: 1.25;
         text-align: center;
         white-space: normal;
@@ -690,6 +702,10 @@ footer {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
+    }
+
+    .nav-button a:not(.btn-login):not(.btn-register) {
+        border: 1px solid var(--color-border-subtle);
     }
 
     .nav-button a:not(.btn-login):not(.btn-register),

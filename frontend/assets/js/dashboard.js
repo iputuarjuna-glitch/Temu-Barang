@@ -236,7 +236,7 @@ const sidebarClose = document.getElementById("sidebarClose");
 const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 const sidebarLinks = document.querySelectorAll(".sidebar-link");
 
-function setSidebarOpen(isOpen) {
+function setSidebarOpen(isOpen, restoreFocus) {
     if (!sidebar || !sidebarToggle || !sidebarBackdrop) {
         return;
     }
@@ -245,30 +245,42 @@ function setSidebarOpen(isOpen) {
     sidebarToggle.setAttribute("aria-expanded", String(isOpen));
     sidebarBackdrop.hidden = !isOpen;
     document.body.style.overflow = isOpen ? "hidden" : "";
+
+    if (isOpen && sidebarClose && window.innerWidth <= 992) {
+        sidebarClose.focus();
+    } else if (!isOpen && restoreFocus) {
+        sidebarToggle.focus();
+    }
 }
 
 if (sidebarToggle) {
     sidebarToggle.addEventListener("click", function() {
         const isOpen = sidebar && sidebar.classList.contains("open");
-        setSidebarOpen(!isOpen);
+        setSidebarOpen(!isOpen, false);
     });
 }
 
 if (sidebarClose) {
     sidebarClose.addEventListener("click", function() {
-        setSidebarOpen(false);
+        setSidebarOpen(false, true);
     });
 }
 
 if (sidebarBackdrop) {
     sidebarBackdrop.addEventListener("click", function() {
-        setSidebarOpen(false);
+        setSidebarOpen(false, true);
     });
 }
 
+window.addEventListener("resize", function() {
+    if (window.innerWidth > 992 && sidebar && sidebar.classList.contains("open")) {
+        setSidebarOpen(false, false);
+    }
+});
+
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape" && sidebar && sidebar.classList.contains("open")) {
-        setSidebarOpen(false);
+        setSidebarOpen(false, true);
     }
     if (event.key === "Escape" && notificationPanel && !notificationPanel.hidden) {
         setNotificationOpen(false);
