@@ -365,6 +365,8 @@ function renderNotifikasi() {
     dataNotifikasi.forEach(function(item, index) {
         const row = document.createElement("div");
         row.className = "notification-item" + (item.dibaca ? "" : " notification-item--unread");
+        row.setAttribute("role", "button");
+        row.setAttribute("tabindex", "0");
 
         const iconBox = document.createElement("span");
         iconBox.className = "notification-item-icon";
@@ -414,10 +416,18 @@ function renderNotifikasi() {
             row.appendChild(dot);
         }
 
-        row.addEventListener("click", function() {
+        function tandaiNotifikasiDibaca() {
             dataNotifikasi[index].dibaca = true;
             localStorage.setItem("notifikasiTemuBarang", JSON.stringify(dataNotifikasi));
             renderNotifikasi();
+        }
+
+        row.addEventListener("click", tandaiNotifikasiDibaca);
+        row.addEventListener("keydown", function(event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                tandaiNotifikasiDibaca();
+            }
         });
 
         notificationList.appendChild(row);

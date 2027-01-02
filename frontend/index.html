@@ -11,10 +11,11 @@
     <link rel="stylesheet" href="assets/css/controls.css">
 </head>
 <body>
+    <a href="#mainContent" class="skip-link">Lewati ke konten utama</a>
 
     <!-- Navbar -->
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Navigasi Utama">
             <div class="logo">TEMU BARANG</div>
 
             <ul class="nav-menu">
@@ -32,6 +33,7 @@
     </header>
 
     <!-- Hero Section -->
+    <main id="mainContent">
     <section class="hero" id="beranda">
         <div class="hero-content">
             <h1>Barang Hilang?<br>Temukan Kembali!</h1>
@@ -71,11 +73,12 @@
         type="text"
         id="namaBarang"
         placeholder="Nama barang"
+        aria-label="Nama barang"
         required
     >
 
     <!-- Status Barang -->
-    <select id="statusBarang" required>
+    <select id="statusBarang" aria-label="Status barang" required>
         <option value="">Pilih status barang</option>
         <option value="Hilang">Barang Hilang</option>
         <option value="Ditemukan">Barang Ditemukan</option>
@@ -86,6 +89,7 @@
         type="text"
         id="lokasiBarang"
         placeholder="Lokasi barang"
+        aria-label="Lokasi barang"
         required
     >
 
@@ -123,13 +127,14 @@
         type="text"
         id="pencarianLaporan"
         placeholder="Cari nama barang..."
+        aria-label="Cari nama barang"
     >
 </div>
 
 
 <!-- Filter Status Barang -->
 <div class="filter-box">
-    <select id="filterStatus">
+    <select id="filterStatus" aria-label="Filter status barang">
         <option value="">Semua Barang</option>
         <option value="Hilang">Barang Hilang</option>
         <option value="Ditemukan">Barang Ditemukan</option>
@@ -156,6 +161,7 @@
         </div>
     </div>
 </section>
+    </main>
 
     <!-- Footer -->
     <footer>

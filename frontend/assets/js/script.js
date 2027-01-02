@@ -47,6 +47,13 @@ tanggal.textContent = "Tanggal: " + (data.tanggal || "-");
 
 document.getElementById("detailTanggal").textContent =
     data.tanggal || "-";
+
+        elemenPemicuModal = tombolDetail;
+        if (tutupDetailHeader) {
+            tutupDetailHeader.focus();
+        } else if (tutupDetail) {
+            tutupDetail.focus();
+        }
     });
 
     kartu.append(
@@ -148,10 +155,15 @@ filterStatus.addEventListener("change", filterLaporan);
 const modalDetail = document.getElementById("modalDetail");
 const tutupDetail = document.getElementById("tutupDetail");
 const tutupDetailHeader = document.getElementById("tutupDetailHeader");
+let elemenPemicuModal = null;
 
 function tutupModalDetail() {
     if (modalDetail) {
         modalDetail.style.display = "none";
+    }
+    if (elemenPemicuModal && typeof elemenPemicuModal.focus === "function") {
+        elemenPemicuModal.focus();
+        elemenPemicuModal = null;
     }
 }
 
