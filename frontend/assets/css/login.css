@@ -207,6 +207,7 @@ body {
     font-size: 24px;
     font-weight: 700;
     margin: 5px 0;
+    font-style: normal;
 }
 
 .login-brand p {
@@ -214,4 +215,26 @@ body {
     font-size: 11px;
     font-weight: 600;
     margin: 5px 0;
+    font-style: normal;
+}
+/* Memperbaiki tulisan miring pada identitas login */
+.login-brand,
+.login-brand h1,
+.login-brand p {
+    font-style: normal !important;
+    transform: none !important;
+    font-family: Arial, sans-serif;
+}
+
+.login-brand h1 {
+    display: table;
+    margin: 5px auto;
+    padding: 6px 14px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.login-brand p {
+    font-size: 11px;
+    font-weight: 600;
 }
