@@ -180,3 +180,23 @@ document.addEventListener("keydown", function(event) {
         tutupModalDetail();
     }
 });
+
+// Update statistik pada halaman Beranda jika elemen tersedia
+const homeTotalLaporan = document.getElementById("homeTotalLaporan");
+const homeBarangHilang = document.getElementById("homeBarangHilang");
+const homeBarangDitemukan = document.getElementById("homeBarangDitemukan");
+
+if (homeTotalLaporan && homeBarangHilang && homeBarangDitemukan) {
+    const semuaData = JSON.parse(localStorage.getItem("laporanBarang")) || [];
+    homeTotalLaporan.textContent = String(semuaData.length);
+    homeBarangHilang.textContent = String(
+        semuaData.filter(function(item) {
+            return item.status === "Hilang";
+        }).length
+    );
+    homeBarangDitemukan.textContent = String(
+        semuaData.filter(function(item) {
+            return item.status === "Ditemukan";
+        }).length
+    );
+}
