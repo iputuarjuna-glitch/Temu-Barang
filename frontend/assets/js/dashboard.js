@@ -147,7 +147,7 @@ function renderTabelLaporan(daftar, adaFilterAktif) {
             container.appendChild(resetBtn);
         } else {
             const createLink = document.createElement("a");
-            createLink.href = "index.html#lapor";
+            createLink.href = "laporan.html";
             createLink.className = "empty-state-btn";
             createLink.textContent = "Buat Laporan Baru";
             container.appendChild(createLink);
