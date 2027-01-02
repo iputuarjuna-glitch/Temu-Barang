@@ -29,6 +29,18 @@ button,
     transition: var(--button-transition);
 }
 
+.btn--sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn--lg {
+    min-height: 48px;
+    padding: 12px 24px;
+    font-size: 16px;
+}
+
 .btn--primary {
     background-color: var(--color-primary);
     color: var(--color-surface);
@@ -36,6 +48,7 @@ button,
 
 .btn--primary:hover:not(:disabled) {
     background-color: var(--color-primary-hover);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
     transform: translateY(-1px);
 }
 
@@ -86,6 +99,7 @@ button,
 
 .btn--danger:hover:not(:disabled) {
     background-color: var(--color-danger-hover);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
     transform: translateY(-1px);
 }
 
@@ -111,6 +125,8 @@ button:focus-visible,
 .dashboard-header a:focus-visible,
 .dashboard-menu a:focus-visible,
 .empty-state-btn:focus-visible,
+.sidebar-close:focus-visible,
+.notification-mark-btn:focus-visible,
 .modal-close-icon:focus-visible,
 .alert-close:focus-visible {
     outline: 3px solid var(--color-primary-dark);
