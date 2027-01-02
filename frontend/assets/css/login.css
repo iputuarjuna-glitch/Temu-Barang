@@ -5,10 +5,10 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--font-family-base);
     background: radial-gradient(circle at top right, rgba(52, 211, 153, 0.16), transparent 45%), linear-gradient(135deg, var(--color-background) 0%, var(--color-background-muted) 100%);
     color: var(--color-text);
-    line-height: 1.5;
+    line-height: var(--line-height-base);
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;

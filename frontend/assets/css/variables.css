@@ -36,6 +36,17 @@
     --button-transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     --input-transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     --card-transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    --font-family-base: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --line-height-tight: 1.25;
+    --line-height-base: 1.6;
+    --line-height-relaxed: 1.75;
+    --letter-spacing-tight: -0.015em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.04em;
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 12px;

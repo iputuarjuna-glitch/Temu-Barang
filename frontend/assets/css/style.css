@@ -10,10 +10,10 @@ html {
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--font-family-base);
     background-color: var(--color-background);
     color: var(--color-text);
-    line-height: 1.6;
+    line-height: var(--line-height-base);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -164,14 +164,16 @@ header {
 }
 
 .hero h1 {
-    font-size: 46px;
+    font-size: clamp(2rem, 4vw, 2.875rem);
     line-height: 1.2;
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-surface);
     margin-bottom: 20px;
 }
 
 .hero p {
-    font-size: 18px;
-    line-height: 1.7;
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
     margin-bottom: 30px;
 }
 

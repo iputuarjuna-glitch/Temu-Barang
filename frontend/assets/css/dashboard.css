@@ -5,10 +5,10 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--font-family-base);
     background: var(--color-background);
     color: var(--color-text);
-    line-height: 1.6;
+    line-height: var(--line-height-base);
     min-height: 100vh;
 }
 
@@ -34,7 +34,8 @@ body {
 
 .dashboard-header h1 {
     font-size: 24px;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-surface);
 }
 
 .header-actions {
