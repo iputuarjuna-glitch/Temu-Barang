@@ -121,6 +121,13 @@ header {
 
 .btn-login:hover {
     background-color: var(--color-background-muted);
+    border-color: var(--color-primary-hover);
+    color: var(--color-primary-hover);
+}
+
+.btn-login:active {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
 }
 
 .btn-register {
@@ -130,6 +137,10 @@ header {
 
 .btn-register:hover {
     background-color: var(--color-primary-hover);
+}
+
+.btn-register:active {
+    background-color: var(--color-primary-active);
 }
 
 /* HERO */
@@ -159,14 +170,23 @@ header {
 }
 
 .btn-main {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: var(--color-surface);
     color: var(--color-primary);
-    padding: 14px 25px;
+    padding: 12px 24px;
     border-radius: var(--radius-sm);
     text-decoration: none;
     font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     transition: var(--button-transition);
+}
+
+.btn-main:hover {
+    background-color: var(--color-background-muted);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
 .btn-main:hover {
@@ -310,6 +330,11 @@ header {
 
 .form-laporan button:hover {
     background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+.form-laporan button:active {
+    background-color: var(--color-primary-active);
 }
 
 /* PENCARIAN LAPORAN */
@@ -347,17 +372,18 @@ header {
     padding: 10px 16px;
     border-radius: var(--radius-sm);
     cursor: pointer;
-    margin-top: 12px;
     font-weight: bold;
     align-self: stretch;
     text-align: center;
     margin-top: auto;
-    padding-top: 10px;
-    padding-bottom: 10px;
     transition: var(--button-transition);
 }
 
 .detail-button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.detail-button:active {
     background-color: var(--color-primary-active);
 }
 
