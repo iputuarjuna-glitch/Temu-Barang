@@ -1082,3 +1082,55 @@ footer {
         text-align: center;
     }
 }
+
+/* TAB LAPORAN BARANG */
+.report-tabs {
+    display: inline-flex;
+    gap: 10px;
+    margin: var(--space-6) auto var(--space-4);
+    padding: 6px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.tab-btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--button-transition);
+}
+
+.tab-btn:hover {
+    color: var(--color-primary);
+    background-color: var(--color-background-muted);
+}
+
+.tab-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    box-shadow: var(--shadow-button-primary-sm);
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .report-tabs {
+        display: flex;
+        width: 100%;
+    }
+
+    .tab-btn {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
